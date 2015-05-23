@@ -179,16 +179,34 @@ Direct instance variable name should start with ``_``
 
 When it comes to the variable qualifiers [introduced with ARC](https://developer.apple.com/library/ios/releasenotes/objectivec/rn-transitioningtoarc/Introduction/Introduction.html#//apple_ref/doc/uid/TP40011226-CH1-SW4), the qualifier (`__strong`, `__weak`, `__unsafe_unretained`, `__autoreleasing`) should be placed between the asterisks and the variable name, e.g., `NSString * __weak text`. 
 
-## Naming
-
-Apple naming conventions should be adhered to wherever possible, especially those related to [memory management rules](https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/MemoryMgmt/Articles/MemoryMgmt.html) ([NARC](http://stackoverflow.com/a/2865194/340508)).
-
-Long, descriptive method and variable names are good.
+Property qualifiers should be declared as the this order: ``atomic/nonatomic``, ``strong/weak/assign/copy/retain/unsafe_unretained``, ``readonly/readwrite``. Only ``readwrite`` can be omitted.
 
 **For example:**
 
 ```objc
-UIButton *settingsButton;
+@property (nonatomic, strong) UITableView *tableView;
+``` 
+
+## Naming
+
+Apple naming conventions should be adhered to wherever possible, especially those related to [memory management rules](https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/MemoryMgmt/Articles/MemoryMgmt.html) ([NARC](http://stackoverflow.com/a/2865194/340508)).
+
+Long, descriptive method and variable names are good. (@gisonrg)
+
+If the UI elements (labels, buttons) appear in group, the group identifier should come before the element name. 
+
+**For example:**
+
+```objc
+UIButton *buttonSettings;
+UIButton *buttonMore;
+UIButton *buttonHome;
+
+UILabel *labelDescription;
+UILabel *labelTitle;
+
+// logo view does not belong to any group
+UIImageView *logoView;
 ```
 
 **Not**
@@ -472,15 +490,20 @@ The physical files should be kept in sync with the Xcode project files in order 
 
 When possible, always turn on “Treat Warnings as Errors” in the target’s Build Settings and enable as many [additional warnings](http://boredzo.org/blog/archives/2009-11-07/warnings) as possible. If you need to ignore a specific warning, use [Clang’s pragma feature](http://clang.llvm.org/docs/UsersManual.html#controlling-diagnostics-via-pragmas).
 
-# Other Objective-C Style Guides
+## Storyboard/Restoration ID
 
-If ours doesn’t fit your tastes, have a look at some other style guides:
+The controller's class name should come before the individual identifier. If a the view controller class is used only once in the project, the individual identifier may be omitted.
 
-* [Google](http://google-styleguide.googlecode.com/svn/trunk/objcguide.xml)
-* [GitHub](https://github.com/github/objective-c-conventions)
-* [Adium](https://trac.adium.im/wiki/CodingStyle)
-* [Sam Soffes](https://gist.github.com/soffes/812796)
-* [CocoaDevCentral](http://cocoadevcentral.com/articles/000082.php)
-* [Luke Redpath](http://lukeredpath.co.uk/blog/2011/06/28/my-objective-c-style-guide/)
-* [Marcus Zarra](http://www.cimgf.com/zds-code-style-guide/)
-* [Wikimedia](https://www.mediawiki.org/wiki/Wikimedia_Apps/Team/iOS/ObjectiveCStyleGuide)
+**For example:**
+
+```objc
+XHomeViewController
+XListViewControllerOverviewList
+XListViewControllerDetailList
+```
+
+## Localisation Key
+
+```objc
+class_name.element_name.string_identifier
+```
