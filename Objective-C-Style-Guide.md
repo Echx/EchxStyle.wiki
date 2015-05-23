@@ -126,9 +126,11 @@ Some of Apple’s APIs write garbage values to the error parameter (if non-NULL)
 
 In method signatures, there should be a space after the scope (`-` or `+` symbol). There should be a space between the method segments.
 
+There should be a whitespace between `-` and `(`, `)` and the method name.
+
 **For example:**
 ```objc
-- (void)setExampleText:(NSString *)text image:(UIImage *)image;
+- (void) setExampleText:(NSString *)text image:(UIImage *)image;
 ```
 
 ## Variables
@@ -138,25 +140,27 @@ Variables should be named descriptively, with the variable’s name clearly comm
 **For example:**
 
 * `NSString *title`: It is reasonable to assume a “title” is a string.
-* `NSString *titleHTML`: This indicates a title that may contain HTML which needs parsing for display. _“HTML” is needed for a programmer to use this variable effectively._
+* `NSString *titleHtml`: This indicates a title that may contain HTML which needs parsing for display.
 * `NSAttributedString *titleAttributedString`: A title, already formatted for display. _`AttributedString` hints that this value is not just a vanilla title, and adding it could be a reasonable choice depending on context._
 * `NSDate *now`: _No further clarification is needed._
 * `NSDate *lastModifiedDate`: Simply `lastModified` can be ambiguous; depending on context, one could reasonably assume it is one of a few different types.
-* `NSURL *URL` vs. `NSString *URLString`: In situations when a value can reasonably be represented by different classes, it is often useful to disambiguate in the variable’s name.
+* `NSURL *url` vs. `NSString *urlString`: In situations when a value can reasonably be represented by different classes, it is often useful to disambiguate in the variable’s name.
 * `NSString *releaseDateString`: Another example where a value could be represented by another class, and the name can help disambiguate.
 
 Single letter variable names should be avoided except as simple counter variables in loops.
 
 Asterisks indicating a type is a pointer should be “attached to” the variable name. **For example,** `NSString *text` **not** `NSString* text` or `NSString * text`, except in the case of constants (`NSString * const NYTConstantString`).
 
-Property definitions should be used in place of naked instance variables whenever possible. Direct instance variable access should be avoided except in initializer methods (`init`, `initWithCoder:`, etc…), `dealloc` methods and within custom setters and getters. For more information, see [Apple’s docs on using accessor methods in initializer methods and `dealloc`](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/mmPractical.html#//apple_ref/doc/uid/TP40004447-SW6).
+Properties should be defined only when they are needed. 
+Direct instance variables should not be declared within ``@implementation``.
+Direct instance variable name should start with ``_``
 
 **For example:**
 
 ```objc
-@interface NYTSection: NSObject
+@interface XViewController: UIViewController
 
-@property (nonatomic) NSString *headline;
+@property UITableView *tableView;
 
 @end
 ```
@@ -164,9 +168,11 @@ Property definitions should be used in place of naked instance variables wheneve
 **Not:**
 
 ```objc
-@interface NYTSection : NSObject {
-    NSString *headline;
-}
+@interface NYTSection: NSObject
+
+@property int counter;
+
+@end
 ```
 
 #### Variable Qualifiers
