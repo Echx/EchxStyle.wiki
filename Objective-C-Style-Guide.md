@@ -126,11 +126,11 @@ Some of Apple’s APIs write garbage values to the error parameter (if non-NULL)
 
 In method signatures, there should be a space after the scope (`-` or `+` symbol). There should be a space between the method segments.
 
-There should be a whitespace between `-` and `(`, `)` and the method name.
+There should be a whitespace between `-` and `(`, **no space** between `)` and the method name.
 
 **For example:**
 ```objc
-- (void) setExampleText:(NSString *)text image:(UIImage *)image;
+- (void)setExampleText:(NSString *)text image:(UIImage *)image;
 ```
 
 ## Variables
